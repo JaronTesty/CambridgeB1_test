@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cambridge B1 Preliminary – Practice Tests</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ── DASHBOARD ────────────────────────────────────────── -->
+  <div id="view-dashboard">
+    <div class="glass-card app-header">
+      <span class="cambridge-badge">Cambridge English</span>
+      <h1>B1 Preliminary – Practice Tests</h1>
+      <p>Complete all tests with <strong>0 errors</strong> in the last round to finish the course.</p>
+    </div>
+
+    <div class="completion-note">
+      <strong>How it works:</strong> Answer each question — wrong or skipped answers are auto-flagged.
+      After each test, flagged questions run as a <em>Review Round</em>.
+      Only questions flagged in the <em>current</em> round carry forward.
+    </div>
+
+    <p class="section-label">Available Tests</p>
+    <div class="test-grid" id="test-grid"></div>
+
+    <button class="reset-all-btn" onclick="resetAll()">Reset all progress</button>
+  </div>
+
+  <!-- ── TEST VIEW ─────────────────────────────────────────── -->
+  <div id="view-test">
+    <div class="test-nav">
+      <button class="back-btn" onclick="returnToDashboard()">← Dashboard</button>
+      <div class="test-title-bar">
+        <h2 id="test-title"></h2>
+        <div class="round-label" id="test-round"></div>
+      </div>
+      <div class="question-counter" id="question-counter"></div>
+    </div>
+
+    <div class="strip-track" id="strip-track"></div>
+
+    <div id="question-container"></div>
+  </div>
+
+  <!-- ── RESULTS VIEW ──────────────────────────────────────── -->
+  <div id="view-results">
+    <div class="test-nav">
+      <button class="back-btn" onclick="returnToDashboard()">← Dashboard</button>
+    </div>
+    <div id="results-container"></div>
+  </div>
+
+</div><!-- #app -->
+
+<!-- ── Questions data (inline for file:// compatibility) ──── -->
+<script>
+window.questionsData = {
+  "tests": [
+    {
+      "id": "reading-part1-test1",
+      "title": "Reading Part 1 – Test 1",
+      "part": "Reading Part 1",
+      "description": "Short notices, signs and messages – three-option multiple choice",
+      "questions": [
+        {
+          "id": "r1t1q1",
+          "type": "multiple-choice",
+          "source_text": "Once opened, keep in the coldest part of refrigerator and use within five days.",
+          "question": "What does this label say?",
+          "options": [
+            { "label": "A", "text": "The product can last five days after opening." },
+            { "label": "B", "text": "The product should be stored in a refrigerator immediately." },
+            { "label": "C", "text": "The product doesn’t have to be kept cool." }
+          ],
+          "correct": "A",
+          "explanation": "<strong>Why A is correct:</strong> The label says “use within five days” after opening — so yes, the product lasts up to five days once opened. The phrase <em>once opened</em> is key: it is a condition that only starts the clock after you open it.<br><br><strong>Why B is wrong:</strong> The label says nothing about storing the product <em>immediately</em> (before opening). The instruction applies after opening.<br><br><strong>Why C is wrong:</strong> The opposite is true — the label specifically instructs you to keep it in the <em>coldest</em> part of the fridge.<br><br><strong>Cambridge tip:</strong> In Part 1, labels often use conditional language (<em>once</em>, <em>after</em>, <em>if</em>). Identify what triggers the instruction — here it is the act of opening, not the purchase."
+        },
+        {
+          "id": "r1t1q2",
+          "type": "multiple-choice",
+          "source_text": "We accept cash, cheques, and all major credit cards!",
+          "question": "What does this notice say?",
+          "options": [
+            { "label": "A", "text": "We prefer you to pay with a credit card or in cash." },
+            { "label": "B", "text": "You must have a credit card and a cheque as well as cash." },
+            { "label": "C", "text": "You may pay with a credit card, cheque or cash." }
+          ],
+          "correct": "C",
+          "explanation": "<strong>Why C is correct:</strong> The notice lists all accepted payment methods. <em>Accept</em> = the shop allows all of these options. The word <em>or</em> in C correctly shows these are alternatives.<br><br><strong>Why A is wrong:</strong> The notice does not express any preference — it simply states what is accepted. Adding <em>prefer</em> introduces a meaning that is not in the text.<br><br><strong>Why B is wrong:</strong> <em>Must have</em> all three implies you need every method at once — clearly wrong. The notice means you can choose any one of them.<br><br><strong>Cambridge tip:</strong> Watch out for answers that add conditions (<em>prefer</em>, <em>must</em>) or change <em>or</em> to <em>and</em>. Cambridge examiners frequently use these as distractors."
+        },
+        {
+          "id": "r1t1q3",
+          "type": "multiple-choice",
+          "source_text": "I know you asked me to fix your laptop on Saturday, but I completely forgot about a meeting I have to go to – terribly sorry.",
+          "question": "Why is David apologising to Maria?",
+          "options": [
+            { "label": "A", "text": "He cannot do the favour he had promised." },
+            { "label": "B", "text": "He hasn’t had time to fix her laptop." },
+            { "label": "C", "text": "He won’t be able to go to the meeting with her." }
+          ],
+          "correct": "A",
+          "explanation": "<strong>Why A is correct:</strong> David promised to fix the laptop (a favour). Because of a forgotten meeting, he can no longer keep that promise — so he cannot do what he agreed to do.<br><br><strong>Why B is wrong:</strong> The reason is not lack of time — he has a conflicting meeting. He <em>could</em> have fixed it had he not forgotten the meeting.<br><br><strong>Why C is wrong:</strong> The meeting is David’s own — Maria was never mentioned as going. He is not cancelling joint plans with Maria.<br><br><strong>Cambridge tip:</strong> In short messages, identify: (1) who wrote it, (2) what they are trying to do, (3) the reason. David → apologising → because he broke a promise. Option A captures the core purpose; B and C distort details."
+        },
+        {
+          "id": "r1t1q4",
+          "type": "multiple-choice",
+          "source_text": "PARKING – 2 hours maximum – £4 per hour. The value of a parking penalty charge notice is £50.",
+          "question": "What does this notice say?",
+          "options": [
+            { "label": "A", "text": "It costs at least £50 to park here for two hours." },
+            { "label": "B", "text": "There are no parking charges after 2.00 pm." },
+            { "label": "C", "text": "You have to pay a fine if you park here for three hours." }
+          ],
+          "correct": "C",
+          "explanation": "<strong>Why C is correct:</strong> Three hours exceeds the two-hour maximum, so you break the rule — and the penalty notice is £50. The logic is: rule broken → fine issued.<br><br><strong>Why A is wrong:</strong> Two hours at £4/hour = £8. The £50 penalty only applies if you <em>overstay</em>. Confusing the normal charge with the penalty is a typical Cambridge distractor.<br><br><strong>Why B is wrong:</strong> The notice says nothing at all about time of day.<br><br><strong>Cambridge tip:</strong> When a notice contains numbers, read carefully what each number refers to. Here there are three numbers (2 hours, £4, £50) with three different meanings. Don’t mix them up."
+        },
+        {
+          "id": "r1t1q5",
+          "type": "multiple-choice",
+          "source_text": "KEEP SILENCE! EXAMS IN PROGRESS",
+          "question": "What does this notice tell you?",
+          "options": [
+            { "label": "A", "text": "You mustn’t ask questions to the examiner." },
+            { "label": "B", "text": "Please respect others and remain quiet during the examination." },
+            { "label": "C", "text": "Do not talk to the teacher." }
+          ],
+          "correct": "B",
+          "explanation": "<strong>Why B is correct:</strong> The notice is posted for <em>everyone</em> in the area to stay quiet so that examinees are not disturbed. It is a general request for silence out of respect.<br><br><strong>Why A is wrong:</strong> The notice says nothing about communication between students and examiners — that is a different kind of exam rule.<br><br><strong>Why C is wrong:</strong> Too narrow. The silence instruction applies to everyone, not just to teacher communication.<br><br><strong>Cambridge tip:</strong> Notices posted outside exam rooms address passers-by, not exam candidates inside. The purpose is environmental (keep it quiet out here), not procedural."
+        }
+      ]
+    },
+    {
+      "id": "reading-part1-test2",
+      "title": "Reading Part 1 – Test 2",
+      "part": "Reading Part 1",
+      "description": "Short notices, signs and messages – three-option multiple choice",
+      "questions": [
+        {
+          "id": "r1t2q1",
+          "type": "multiple-choice",
+          "source_text": "CHOKING HAZARD – Small parts. Not for children under 36 months. Use with adult supervision only.",
+          "question": "What does this label say?",
+          "options": [
+            { "label": "A", "text": "This toy is only suitable for children over three years old." },
+            { "label": "B", "text": "This toy only works with adult supervision." },
+            { "label": "C", "text": "This toy is only for small children." }
+          ],
+          "correct": "A",
+          "explanation": "<strong>Why A is correct:</strong> 36 months = 3 years. The label says <em>not for children under 36 months</em>, meaning it is suitable for children <em>over</em> three years old.<br><br><strong>Why B is wrong:</strong> The label says supervision is required for <em>safety</em>, not for the toy to function. <em>Works</em> implies a mechanical requirement — that is not what the label means.<br><br><strong>Why C is wrong:</strong> It is the opposite — the toy is for older children (over 3), not for small/young children.<br><br><strong>Cambridge tip:</strong> Unit conversion (months → years) is a common feature of Part 1 labels. Always convert units to check for exact matches. <em>Under 36 months</em> = <em>under 3 years</em>."
+        },
+        {
+          "id": "r1t2q2",
+          "type": "multiple-choice",
+          "source_text": "Hi Penelope, The hotel is in a fantastic location – just as you described it. Thanks for recommending it. Liked it so much we’ve already booked for next year! Monika.",
+          "question": "What does this message tell us?",
+          "options": [
+            { "label": "A", "text": "Monika has stayed in the hotel before." },
+            { "label": "B", "text": "Penelope has already visited the hotel Monika is staying in." },
+            { "label": "C", "text": "Monika and Penelope are planning to go to the hotel together next year." }
+          ],
+          "correct": "B",
+          "explanation": "<strong>Why B is correct:</strong> Monika says the hotel is <em>just as you described it</em> and thanks Penelope for the recommendation — this means Penelope already knew the hotel and had visited it before.<br><br><strong>Why A is wrong:</strong> It is Penelope who has been there before, not Monika. This is Monika’s (current) first visit.<br><br><strong>Why C is wrong:</strong> The future booking (<em>already booked for next year</em>) is Monika’s own plan — there is no mention of Penelope joining her.<br><br><strong>Cambridge tip:</strong> Pronouns and reference words (<em>you</em>, <em>we</em>, <em>it</em>) are often the key to Part 1 messages. Map every pronoun: <em>you</em> = Penelope, <em>we</em> = Monika (+ companion), <em>it</em> = the hotel."
+        },
+        {
+          "id": "r1t2q3",
+          "type": "multiple-choice",
+          "source_text": "The Libraries and their resources are free to use for Swansea University students and staff.",
+          "question": "What does this notice say about Swansea University students and staff?",
+          "options": [
+            { "label": "A", "text": "They don’t have to pay to use the library resources." },
+            { "label": "B", "text": "They can use the library resources only if they ask the staff." },
+            { "label": "C", "text": "They don’t need to get permission to use the library resources." }
+          ],
+          "correct": "A",
+          "explanation": "<strong>Why A is correct:</strong> <em>Free to use</em> = no charge required. Students and staff do not pay. This is a direct paraphrase.<br><br><strong>Why B is wrong:</strong> Nothing in the notice says you need to consult staff first. This adds a restriction that doesn’t exist.<br><br><strong>Why C is wrong:</strong> While also arguably true, the notice’s main point is about cost (<em>free</em>), not about permission. C does not paraphrase the key word <em>free</em>.<br><br><strong>Cambridge tip:</strong> In Part 1, always identify the <em>main purpose</em> of the notice. Here the key word is <em>free</em>. Answer A captures exactly this."
+        },
+        {
+          "id": "r1t2q4",
+          "type": "multiple-choice",
+          "source_text": "USE BEFORE 10 JUL. Store in a cool, dark place.",
+          "question": "What does this label say?",
+          "options": [
+            { "label": "A", "text": "It is best to keep the medicine in the freezer." },
+            { "label": "B", "text": "Keep the medicine away from heat and direct light." },
+            { "label": "C", "text": "You shouldn’t take the medicine after 10th January." }
+          ],
+          "correct": "B",
+          "explanation": "<strong>Why B is correct:</strong> <em>Cool</em> = away from heat; <em>dark</em> = away from direct light. B paraphrases both storage conditions accurately.<br><br><strong>Why A is wrong:</strong> <em>Freezer</em> is too extreme — a cool, dark place does not mean freezing temperature. Never add information not stated.<br><br><strong>Why C is wrong:</strong> The date is 10 <em>July</em> (JUL), not January. This is a deliberate error in the option — always check abbreviated months carefully.<br><br><strong>Cambridge tip:</strong> Month abbreviations (JAN, FEB, JUL, etc.) appear in Part 1. Read them precisely. C is a classic distractor that changes the month."
+        },
+        {
+          "id": "r1t2q5",
+          "type": "multiple-choice",
+          "source_text": "PLEASE DO NOT CHAIN BICYCLES TO THESE RAILINGS – THANK YOU",
+          "question": "What does this notice say?",
+          "options": [
+            { "label": "A", "text": "Do not ride your bicycle around the corner." },
+            { "label": "B", "text": "These railings may damage your bike’s chain." },
+            { "label": "C", "text": "Do not lock your bike up to railings." }
+          ],
+          "correct": "C",
+          "explanation": "<strong>Why C is correct:</strong> <em>Chain bicycles to railings</em> = lock a bike to railings using a chain/lock. The notice asks you not to do this.<br><br><strong>Why A is wrong:</strong> Riding is not mentioned at all.<br><br><strong>Why B is wrong:</strong> The notice is not about damage to the bike — it is a request not to use the railings as a bike stand. B invents a meaning by misusing the word <em>chain</em>.<br><br><strong>Cambridge tip:</strong> The word <em>chain</em> is used as a verb here (<em>to chain</em> = to secure with a chain). Cambridge sometimes uses words in less common grammatical roles to test vocabulary depth."
+        }
+      ]
+    },
+    {
+      "id": "reading-part1-test3",
+      "title": "Reading Part 1 – Test 3",
+      "part": "Reading Part 1",
+      "description": "Short notices, signs and messages – three-option multiple choice",
+      "questions": [
+        {
+          "id": "r1t3q1",
+          "type": "multiple-choice",
+          "source_text": "◆ DON’T LEAVE ◆ RUBBISH IN OUR WOODS ◆ TAKE IT HOME! ◆",
+          "question": "What does this notice tell you?",
+          "options": [
+            { "label": "A", "text": "Take away all rubbish, including that left by others." },
+            { "label": "B", "text": "Do not enter the woods at any time." },
+            { "label": "C", "text": "You cannot leave your rubbish here at all." }
+          ],
+          "correct": "C",
+          "explanation": "<strong>Why C is correct:</strong> The notice says <em>don’t leave rubbish</em> and <em>take it home</em> — meaning you must not leave any of your rubbish behind. C captures this accurately.<br><br><strong>Why A is wrong:</strong> The notice addresses <em>your own</em> rubbish. It does not ask you to collect litter left by other people — that would be a much stronger instruction.<br><br><strong>Why B is wrong:</strong> The notice is about litter, not about entering the woods.<br><br><strong>Cambridge tip:</strong> <em>Our woods</em> = the woods belong to someone (a landowner or authority). The instruction targets your personal litter only. A goes further than the text — Cambridge often places one answer that correctly captures the message and one that over-extends it."
+        },
+        {
+          "id": "r1t3q2",
+          "type": "multiple-choice",
+          "source_text": "Steve to Alec: Did I leave a DVD at your house? Well, the thing is, it’s not mine. My friend lent it to me and now he wants it back!",
+          "question": "Steve wants Alec to",
+          "options": [
+            { "label": "A", "text": "return the DVD he borrowed." },
+            { "label": "B", "text": "look for a DVD he has lost." },
+            { "label": "C", "text": "lend him a DVD." }
+          ],
+          "correct": "A",
+          "explanation": "<strong>Why A is correct:</strong> Steve thinks he left his friend’s DVD at Alec’s house. He needs it back because his friend wants it returned. So he is asking Alec to return it.<br><br><strong>Why B is wrong:</strong> Steve does not ask Alec to <em>search</em> for anything — he thinks he knows where it is (at Alec’s). He is asking for it back, not asking Alec to look around.<br><br><strong>Why C is wrong:</strong> Steve wants his DVD back — he is not asking to borrow one from Alec.<br><br><strong>Cambridge tip:</strong> In messages, the <em>purpose</em> of the message is what Cambridge tests. Steve’s purpose: retrieve the DVD. Identify the goal, not the background explanation."
+        },
+        {
+          "id": "r1t3q3",
+          "type": "multiple-choice",
+          "source_text": "THIS ROAD WILL BE CLOSED FROM MONDAY MORNING 22ND SEPTEMBER FOR THREE WEEKS",
+          "question": "What does this notice say?",
+          "options": [
+            { "label": "A", "text": "It will not be possible to use this road on Monday afternoon." },
+            { "label": "B", "text": "The road will be closed in three weeks’ time." },
+            { "label": "C", "text": "You may not use this road before 22nd September." }
+          ],
+          "correct": "A",
+          "explanation": "<strong>Why A is correct:</strong> The road closes on Monday morning 22nd September, and Monday afternoon is still that same Monday — so yes, the road will also be closed on Monday afternoon.<br><br><strong>Why B is wrong:</strong> The closure starts on 22nd September, not <em>in three weeks</em>. Three weeks is the duration, not the start time. Cambridge frequently swaps <em>start time</em> and <em>duration</em>.<br><br><strong>Why C is wrong:</strong> The road is open before 22nd September — the notice warns of future closure, not a current one.<br><br><strong>Cambridge tip:</strong> Notices about road works contain three types of time information: start date, duration, and end date. Keep them separate. Here: starts 22 Sep (Monday morning), lasts 3 weeks."
+        },
+        {
+          "id": "r1t3q4",
+          "type": "multiple-choice",
+          "source_text": "We recommend that you allow a minimum of three hours for your visit to Hampton Court.",
+          "question": "What does this notice say?",
+          "options": [
+            { "label": "A", "text": "The tour around Hampton Court lasts less than three hours." },
+            { "label": "B", "text": "Most visitors spend about 3 hours visiting Hampton Court." },
+            { "label": "C", "text": "At least three hours is recommended for your visit to Hampton Court." }
+          ],
+          "correct": "C",
+          "explanation": "<strong>Why C is correct:</strong> <em>Allow a minimum of three hours</em> = plan for at least three hours. C paraphrases this directly with <em>at least</em>.<br><br><strong>Why A is wrong:</strong> The notice says nothing about tours, and doesn’t say three hours is the maximum — in fact it suggests you might need <em>more</em> than three hours.<br><br><strong>Why B is wrong:</strong> The notice is a recommendation (<em>we recommend</em>), not a statistical observation about what visitors actually do. <em>Most visitors</em> is invented.<br><br><strong>Cambridge tip:</strong> The phrase <em>allow a minimum of</em> is a formal way of saying <em>at least</em>. Recognising formal paraphrases of common expressions is an important B1 skill."
+        },
+        {
+          "id": "r1t3q5",
+          "type": "multiple-choice",
+          "source_text": "Barbara to Jim: If you’re going to the conference, could you give me a lift? I could share the petrol costs with you. I could meet you in Bristol if that’s easier.",
+          "question": "Barbara wants Jim to",
+          "options": [
+            { "label": "A", "text": "drive Jim and herself to the conference." },
+            { "label": "B", "text": "buy all the fuel needed for the conference trip." },
+            { "label": "C", "text": "drive her to the conference." }
+          ],
+          "correct": "C",
+          "explanation": "<strong>Why C is correct:</strong> Barbara asks Jim for a <em>lift</em> — meaning she wants <em>him</em> to drive <em>her</em>. The purpose is for Jim to drive Barbara to the conference.<br><br><strong>Why A is wrong:</strong> Jim would be driving Barbara, not himself and Barbara together as a shared decision — besides, Jim already intends to go. The phrasing <em>Jim and herself</em> implies a joint plan, which misreads the message.<br><br><strong>Why B is wrong:</strong> Barbara offers to <em>share</em> petrol costs — not to avoid paying at all. Jim is not asked to pay for everything.<br><br><strong>Cambridge tip:</strong> <em>Give someone a lift</em> = drive them somewhere. This is a common fixed expression. Knowing such phrases helps you answer Part 1 messages quickly."
+        }
+      ]
+    },
+    {
+      "id": "reading-part1-test4",
+      "title": "Reading Part 1 – Test 4",
+      "part": "Reading Part 1",
+      "description": "Short notices, signs and messages – three-option multiple choice",
+      "questions": [
+        {
+          "id": "r1t4q1",
+          "type": "multiple-choice",
+          "source_text": "RESERVED PARKING – For Bank Customers Only",
+          "question": "What does this sign say?",
+          "options": [
+            { "label": "A", "text": "People using the bank are allowed to park here." },
+            { "label": "B", "text": "Employees of the bank can park their cars here." },
+            { "label": "C", "text": "Nobody is allowed to park in front of the bank." }
+          ],
+          "correct": "A",
+          "explanation": "<strong>Why A is correct:</strong> <em>Bank customers</em> = people who are using (visiting) the bank. They are allowed to park here. A correctly paraphrases this.<br><br><strong>Why B is wrong:</strong> <em>Employees</em> work at the bank — they are not <em>customers</em>. This is a common confusion: employees ≠ customers.<br><br><strong>Why C is wrong:</strong> Someone <em>is</em> allowed to park here — bank customers. C says nobody can, which is the opposite of the sign.<br><br><strong>Cambridge tip:</strong> The word <em>customers</em> specifically means people who buy goods/services. In Part 1, Cambridge tests whether you distinguish between <em>customers</em>, <em>staff/employees</em>, and <em>members</em>."
+        },
+        {
+          "id": "r1t4q2",
+          "type": "multiple-choice",
+          "source_text": "Please remember to take all your personal belongings with you when you leave the train.",
+          "question": "What does this announcement tell passengers?",
+          "options": [
+            { "label": "A", "text": "Passengers are asked to make sure they have all belongings before leaving." },
+            { "label": "B", "text": "They leave their belongings behind them." },
+            { "label": "C", "text": "They stand near the door ready to get off the train." }
+          ],
+          "correct": "A",
+          "explanation": "<strong>Why A is correct:</strong> <em>Remember to take all your personal belongings</em> = make sure you have everything before you leave. A is a direct paraphrase.<br><br><strong>Why B is wrong:</strong> This describes exactly what the announcement is asking you NOT to do — it is the opposite of the instruction.<br><br><strong>Why C is wrong:</strong> The announcement is about not forgetting items, not about where to stand on the train.<br><br><strong>Cambridge tip:</strong> Transport announcements in Part 1 typically give a safety or courtesy instruction. The key verb <em>remember</em> signals something passengers commonly forget to do. B is a deliberate opposite trap."
+        },
+        {
+          "id": "r1t4q3",
+          "type": "multiple-choice",
+          "source_text": "Gina to Susie: Can you tell Mike that I can’t meet him tomorrow?",
+          "question": "Gina wants Susie to",
+          "options": [
+            { "label": "A", "text": "give someone a message." },
+            { "label": "B", "text": "meet Mike at Susie’s home." },
+            { "label": "C", "text": "tell Mike her email address." }
+          ],
+          "correct": "A",
+          "explanation": "<strong>Why A is correct:</strong> Gina asks Susie to tell Mike something → she is asking Susie to pass on a message. <em>Give someone a message</em> = relay information to a third person.<br><br><strong>Why B is wrong:</strong> Gina asks Susie to <em>contact</em> Mike, not to meet him. And the meeting mentioned is between Gina and Mike, not Susie and Mike.<br><br><strong>Why C is wrong:</strong> The content of the message is that Gina can’t meet him — not an email address.<br><br><strong>Cambridge tip:</strong> Short messages between friends often involve passing information to a third person. The purpose is the action being requested: <em>tell Mike</em> = pass on a message."
+        },
+        {
+          "id": "r1t4q4",
+          "type": "multiple-choice",
+          "source_text": "NO DOGS ALLOWED ON BEACH – EXCEPT: BLIND AND DEAF GUIDE DOGS",
+          "question": "What does this notice say?",
+          "options": [
+            { "label": "A", "text": "Only specially trained assistance dogs are allowed on the beach." },
+            { "label": "B", "text": "People can’t bring their dogs to the beach at all." },
+            { "label": "C", "text": "Deaf and blind dogs are not allowed here." }
+          ],
+          "correct": "A",
+          "explanation": "<strong>Why A is correct:</strong> Guide dogs for blind/deaf people = specially trained assistance dogs. The exception allows these dogs on the beach. A correctly paraphrases the exception.<br><br><strong>Why B is wrong:</strong> The sign has an exception — guide dogs for blind/deaf people ARE allowed. <em>At all</em> removes the exception and is therefore wrong.<br><br><strong>Why C is wrong:</strong> The sign refers to dogs that <em>help</em> people who are blind or deaf — not to dogs that are themselves blind or deaf. This is a careful vocabulary trap.<br><br><strong>Cambridge tip:</strong> Notices with exceptions (<em>except</em>, <em>unless</em>, <em>only</em>) are common in Part 1. Always read the exception carefully — it often forms the basis of the correct answer."
+        },
+        {
+          "id": "r1t4q5",
+          "type": "multiple-choice",
+          "source_text": "BUY 3 WHEELS – GET 1 FREE. Installation and hardware additional.",
+          "question": "What does this offer mean?",
+          "options": [
+            { "label": "A", "text": "Buy three wheels and get one free with installation." },
+            { "label": "B", "text": "Buy three wheels for the price of one." },
+            { "label": "C", "text": "Buy three wheels and get one free without installation." }
+          ],
+          "correct": "C",
+          "explanation": "<strong>Why C is correct:</strong> You buy three wheels and get one free — but installation and hardware are extra (additional). So the free wheel does not include installation.<br><br><strong>Why A is wrong:</strong> Installation is <em>additional</em> (= not included), so the free wheel does NOT come with installation.<br><br><strong>Why B is wrong:</strong> You pay for three wheels and get one free — so you pay for three, not one.<br><br><strong>Cambridge tip:</strong> Small print like <em>additional</em>, <em>not included</em>, and <em>extra</em> changes the meaning of an offer significantly. Always read every word in promotional notices."
+        }
+      ]
+    },
+    {
+      "id": "reading-part1-test5",
+      "title": "Reading Part 1 – Test 5",
+      "part": "Reading Part 1",
+      "description": "Short notices, signs and messages – three-option multiple choice",
+      "questions": [
+        {
+          "id": "r1t5q1",
+          "type": "multiple-choice",
+          "source_text": "Child fares are not available on any of our routes after 11pm. Adult fares will be charged at these times.",
+          "question": "What does this notice say?",
+          "options": [
+            { "label": "A", "text": "You have to pay adult fares at all times." },
+            { "label": "B", "text": "Children must use an adult ticket after 11pm." },
+            { "label": "C", "text": "Children who look older than 11 years old may be asked to pay adult fare." }
+          ],
+          "correct": "B",
+          "explanation": "<strong>Why B is correct:</strong> After 11pm, child fares are not available — so children must buy an adult ticket. B captures this precisely.<br><br><strong>Why A is wrong:</strong> Adult fares are only charged <em>after 11pm</em>, not at all times. Before 11pm, child fares exist.<br><br><strong>Why C is wrong:</strong> The text says nothing about how old children appear — the rule applies purely based on the time (after 11pm), not appearance.<br><br><strong>Cambridge tip:</strong> <em>After 11pm</em> is a time condition. A removes the condition entirely, making it too general. C introduces a condition (appearance) that is not in the text. Only B reflects the correct limitation."
+        },
+        {
+          "id": "r1t5q2",
+          "type": "multiple-choice",
+          "source_text": "Pete to Alice: I have three tickets for tomorrow’s night concert but I won’t be able to go. If you want them, come to my house by 4pm.",
+          "question": "What is Pete doing?",
+          "options": [
+            { "label": "A", "text": "Apologising to Alice for not going to the concert." },
+            { "label": "B", "text": "Inviting Alice to go to the concert with him." },
+            { "label": "C", "text": "Offering Alice concert tickets he has got." }
+          ],
+          "correct": "C",
+          "explanation": "<strong>Why C is correct:</strong> Pete cannot go himself, so he is offering Alice his three tickets. The purpose is an offer, not an apology or invitation.<br><br><strong>Why A is wrong:</strong> Pete does mention he can’t go, but the main purpose of the message is to offer the tickets — not to apologise.<br><br><strong>Why B is wrong:</strong> Pete says he <em>won’t be able to go</em> himself, so he is not inviting Alice to join him.<br><br><strong>Cambridge tip:</strong> When a message contains multiple elements (reason + action), always identify the <em>main communicative purpose</em>. Here the key action is the offer of tickets — everything else is context."
+        },
+        {
+          "id": "r1t5q3",
+          "type": "multiple-choice",
+          "source_text": "The guests are requested not to disturb the peace of the neighbours from 23:00 to 8:00.",
+          "question": "What does this notice say?",
+          "options": [
+            { "label": "A", "text": "Guests should try to be quiet at night." },
+            { "label": "B", "text": "Guests creating any noise will be asked to leave." },
+            { "label": "C", "text": "Departing guests must check out by 8:00." }
+          ],
+          "correct": "A",
+          "explanation": "<strong>Why A is correct:</strong> <em>Not disturb the peace of the neighbours from 23:00 to 8:00</em> = be quiet at night. A is a natural paraphrase.<br><br><strong>Why B is wrong:</strong> The notice does not state a consequence (being asked to leave). Adding consequences that are not mentioned is a typical Cambridge distractor.<br><br><strong>Why C is wrong:</strong> 8:00 is the end of the quiet time, not a check-out time. The notice is about noise, not departure.<br><br><strong>Cambridge tip:</strong> Notices often use formal language: <em>guests are requested not to</em> = <em>please don’t</em>. Translate formal register into plain English to match it with the options."
+        },
+        {
+          "id": "r1t5q4",
+          "type": "multiple-choice",
+          "source_text": "George to Rosie: Could you pick up some more potatoes on your way home and cook dinner tonight?",
+          "question": "George wants Rosie to",
+          "options": [
+            { "label": "A", "text": "finish preparing her own dinner." },
+            { "label": "B", "text": "pick him up on her way home." },
+            { "label": "C", "text": "have dinner ready for George soon." }
+          ],
+          "correct": "C",
+          "explanation": "<strong>Why C is correct:</strong> George asks Rosie to buy potatoes and cook dinner — the result of this is that dinner will be ready (for George). C captures the outcome of his request.<br><br><strong>Why A is wrong:</strong> <em>Her own dinner</em> implies only Rosie’s food — but George is asking about dinner for both of them. <em>Her own</em> is not in the text.<br><br><strong>Why B is wrong:</strong> <em>Pick up</em> here means <em>buy/collect from the shop</em> (potatoes), not <em>pick up a person</em> (George) in a car. Same phrase, different meaning — a classic Cambridge vocabulary trap.<br><br><strong>Cambridge tip:</strong> <em>Pick up</em> is a phrasal verb with multiple meanings: (1) collect a person, (2) buy/collect an item. Context determines which applies. Here: pick up [potatoes] = buy them on the way."
+        },
+        {
+          "id": "r1t5q5",
+          "type": "multiple-choice",
+          "source_text": "Returnable within five days of purchase with receipt, providing the item is not damaged.",
+          "question": "What does this notice say?",
+          "options": [
+            { "label": "A", "text": "The item can only be returned if the customer has the receipt." },
+            { "label": "B", "text": "You can expect to receive a full refund on faulty returned goods." },
+            { "label": "C", "text": "You may return the item at any time, as long as it’s undamaged." }
+          ],
+          "correct": "A",
+          "explanation": "<strong>Why A is correct:</strong> The notice has two conditions: (1) within five days, and (2) with receipt. A correctly identifies the receipt as a requirement.<br><br><strong>Why B is wrong:</strong> The notice says the item must <em>not be damaged</em> to be returned — a <em>faulty</em> (damaged) item would not qualify. Also, <em>full refund</em> is not mentioned.<br><br><strong>Why C is wrong:</strong> <em>At any time</em> removes the five-day limit, which is a crucial condition.<br><br><strong>Cambridge tip:</strong> Return policy notices always have multiple conditions. Identify each one: time limit (5 days), proof of purchase (receipt), condition of item (not damaged). Any answer that removes or contradicts one of these is wrong."
+        }
+      ]
+    },
+    {
+      "id": "reading-part2-test1",
+      "title": "Reading Part 2 – Test 1",
+      "part": "Reading Part 2",
+      "description": "Matching people to texts – find the most suitable book for each person",
+      "questions": [
+        {
+          "id": "r2t1q1",
+          "type": "multiple-choice",
+          "source_text": "James is looking for a birthday present for his four-year-old granddaughter. He would like the gift to be about animals or elves and be a story he can read to her many times.",
+          "question": "Which book is the most suitable for James to buy?",
+          "options": [
+            { "label": "D", "text": "Baby Dance – a board book with puppies (Ann Kaufman)" },
+            { "label": "E", "text": "Landia – a medieval adventure with warrior training (Bruce Nolan)" },
+            { "label": "H", "text": "The Princess – a fantasy adventure with magical creatures (Doris McCartney)" }
+          ],
+          "correct": "H",
+          "explanation": "<strong>Why H is correct:</strong> <em>The Princess</em> is a fantasy adventure with magical creatures — this matches <em>elves</em> (magical creatures). It is a story (narrative), suitable to read many times to a child.<br><br><strong>Why D is wrong:</strong> <em>Baby Dance</em> is a board book with puppies — it matches <em>animals</em> but board books are for babies (too simple for reading to a four-year-old as a story). James needs a proper narrative.<br><br><strong>Why E is wrong:</strong> <em>Landia</em> is about medieval warrior training — not about animals or elves, and entirely unsuitable for a four-year-old.<br><br><strong>Cambridge tip:</strong> In Part 2 matching, every detail in the person’s description matters. James needs: (1) animals OR elves, (2) a story (narrative), (3) suitable for a four-year-old. H is the only option that satisfies <em>all three</em>."
+        },
+        {
+          "id": "r2t1q2",
+          "type": "multiple-choice",
+          "source_text": "Susan is twenty-one and works for a multinational company. She likes romance novels very much, especially if they contain descriptions of fashionable clothes, magnificent houses, and parties.",
+          "question": "Which book is the most suitable for Susan?",
+          "options": [
+            { "label": "A", "text": "The Portrait of a Woman – a romance about a French woman in 18th-century England (Henry Jowett)" },
+            { "label": "B", "text": "The English Corner – a story of a widow returning to an English village (Patience Jones)" },
+            { "label": "H", "text": "The Princess – a fantasy adventure with magical creatures (Doris McCartney)" }
+          ],
+          "correct": "A",
+          "explanation": "<strong>Why A is correct:</strong> <em>The Portrait of a Woman</em> is a romance set in 18th-century England — a historical era famous for elaborate fashion, grand houses, and social gatherings. This fits Susan’s preference for <em>fashionable clothes, magnificent houses, and parties</em>.<br><br><strong>Why B is wrong:</strong> <em>The English Corner</em> is about a widow in a village — a quieter, rural setting unlikely to feature the fashionable details Susan seeks.<br><br><strong>Why H is wrong:</strong> A fantasy adventure with magical creatures is not a romance novel.<br><br><strong>Cambridge tip:</strong> For Part 2, match <em>specific details</em>, not just genres. Susan likes <em>romance</em> — but the details (fashion, grand houses, parties) narrow it decisively to A."
+        },
+        {
+          "id": "r2t1q3",
+          "type": "multiple-choice",
+          "source_text": "Andre is from Paris and travels to England frequently for business. He needs a book that offers accurate information, as he sometimes has time for sightseeing between business meetings.",
+          "question": "Which book is the most suitable for Andre?",
+          "options": [
+            { "label": "A", "text": "The Portrait of a Woman – a historical romance (Henry Jowett)" },
+            { "label": "F", "text": "Walks and Tours in England – a travel guide (Automobile Association)" },
+            { "label": "G", "text": "The Perfect Storm – a fishing and angling guidebook (Izaak Watson)" }
+          ],
+          "correct": "F",
+          "explanation": "<strong>Why F is correct:</strong> Andre needs <em>accurate information</em> for <em>sightseeing in England</em>. A travel guide to walks and tours in England is a perfect match — it provides factual, location-based information.<br><br><strong>Why A is wrong:</strong> A historical romance novel does not provide accurate practical information for sightseeing.<br><br><strong>Why G is wrong:</strong> A fishing guidebook is only useful for fishing locations — Andre wants general sightseeing information.<br><br><strong>Cambridge tip:</strong> The phrase <em>accurate information</em> is key — it points to a non-fiction/reference book. Combined with <em>sightseeing in England</em>, only a travel guide fits."
+        },
+        {
+          "id": "r2t1q4",
+          "type": "multiple-choice",
+          "source_text": "Tina studies chemistry but enjoys science fiction during her leisure time. She wants a well-written book with a surprise at the end.",
+          "question": "Which book is the most suitable for Tina?",
+          "options": [
+            { "label": "C", "text": "Migration – a science fiction novel set on Jupiter XI (Robin Greene)" },
+            { "label": "E", "text": "Landia – a medieval adventure with warrior training (Bruce Nolan)" },
+            { "label": "F", "text": "Walks and Tours in England – a travel guide (Automobile Association)" }
+          ],
+          "correct": "C",
+          "explanation": "<strong>Why C is correct:</strong> <em>Migration</em> is science fiction — exactly what Tina enjoys. It is a novel (well-written narrative = potential for a surprise ending).<br><br><strong>Why E is wrong:</strong> <em>Landia</em> is medieval adventure, not science fiction.<br><br><strong>Why F is wrong:</strong> A travel guide is non-fiction — it cannot have a <em>surprise at the end</em> in the narrative sense.<br><br><strong>Cambridge tip:</strong> Tina’s chemistry background is a red herring — Cambridge often includes personal details that don’t affect the answer. Focus on her <em>leisure preference</em>: science fiction + surprise ending = C."
+        },
+        {
+          "id": "r2t1q5",
+          "type": "multiple-choice",
+          "source_text": "Peter wants to buy a present for his friend Robin. Robin is keen on fishing and likes spending time in nature.",
+          "question": "Which book is the most suitable for Peter to buy for Robin?",
+          "options": [
+            { "label": "C", "text": "Migration – science fiction set on Jupiter XI (Robin Greene)" },
+            { "label": "G", "text": "The Perfect Storm – a fishing and angling guidebook (Izaak Watson)" },
+            { "label": "H", "text": "The Princess – a fantasy adventure (Doris McCartney)" }
+          ],
+          "correct": "G",
+          "explanation": "<strong>Why G is correct:</strong> Robin likes fishing and nature — a fishing and angling guidebook (G) is a direct match for both interests.<br><br><strong>Why C is wrong:</strong> The author’s name (<em>Robin Greene</em>) matches Robin’s name but that is irrelevant. The book is science fiction, not about fishing.<br><br><strong>Why H is wrong:</strong> A fantasy adventure does not relate to fishing or nature.<br><br><strong>Cambridge tip:</strong> In Part 2, Cambridge sometimes uses names from the text as distractors (here: <em>Robin</em> in the book title vs. Robin the friend). Always focus on content, not surface similarity of names or words."
+        }
+      ]
+    },
+    {
+      "id": "reading-part5-test1",
+      "title": "Reading Part 5 – Test 1",
+      "part": "Reading Part 5",
+      "description": "Multiple-choice cloze – choose the correct word for each gap",
+      "passage": "London is famous _1_ its parks and gardens. Some of them belong to the Crown, but they are all open to the public, and the entrance is free of charge. In St James’s Park, you can watch and _2_ swans, ducks, geese, and other water birds. Hyde Park _3_ to be a hunting ground and is still popular with horse riders. Those who like a good argument should go to the Speakers’ Corner to listen to individuals _4_ speeches on various subjects. Regent’s Park now houses London Zoo and open-air theatre where Shakespeare’s plays are staged in summer. Not _5_ the parks are in the city centre. Greenwich and Richmond are located in the suburbs. All these areas of green give the city dwellers an excellent _6_ to enjoy some peace away from traffic and crowded streets.",
+      "questions": [
+        {
+          "id": "r5t1q1", "type": "cloze", "gap_number": 1,
+          "question": "London is famous ___ its parks and gardens.",
+          "options": [
+            { "label": "A", "text": "by" }, { "label": "B", "text": "for" },
+            { "label": "C", "text": "from" }, { "label": "D", "text": "with" }
+          ],
+          "correct": "B",
+          "explanation": "<strong>Why FOR is correct:</strong> The fixed expression is <em>be famous for something</em>. This is a collocation that Cambridge tests frequently at B1 level.<br><br><strong>Why the others are wrong:</strong> <em>Famous by</em>, <em>famous from</em>, and <em>famous with</em> are not standard English expressions.<br><br><strong>Cambridge tip:</strong> Part 5 focuses on collocations and fixed expressions. <em>Famous for</em> is one of the most tested at B1. Other examples: <em>interested in</em>, <em>good at</em>, <em>fond of</em>, <em>keen on</em>."
+        },
+        {
+          "id": "r5t1q2", "type": "cloze", "gap_number": 2,
+          "question": "...you can watch and ___ swans, ducks, geese, and other water birds.",
+          "options": [
+            { "label": "A", "text": "eat" }, { "label": "B", "text": "feed" },
+            { "label": "C", "text": "breed" }, { "label": "D", "text": "lead" }
+          ],
+          "correct": "B",
+          "explanation": "<strong>Why FEED is correct:</strong> <em>Watch and feed birds</em> is a natural, typical park activity. The context (swans, ducks, geese in a public park) strongly suggests feeding.<br><br><strong>Why the others are wrong:</strong> <em>Eat</em> birds — clearly wrong. <em>Breed</em> birds — visitors don’t breed birds. <em>Lead</em> birds — you can lead animals on a leash, but not birds in a park.<br><br><strong>Cambridge tip:</strong> In cloze tests, always check both grammar AND meaning. All four options are verbs that could follow <em>watch and</em>, but only FEED makes sense in a park visit context."
+        },
+        {
+          "id": "r5t1q3", "type": "cloze", "gap_number": 3,
+          "question": "Hyde Park ___ to be a hunting ground and is still popular with horse riders.",
+          "options": [
+            { "label": "A", "text": "should" }, { "label": "B", "text": "ought" },
+            { "label": "C", "text": "used" }, { "label": "D", "text": "have" }
+          ],
+          "correct": "C",
+          "explanation": "<strong>Why USED is correct:</strong> <em>Used to be</em> = was in the past, but is no longer. Hyde Park was a hunting ground historically — it is not now. This structure expresses past habits or states that no longer exist.<br><br><strong>Why SHOULD/OUGHT are wrong:</strong> These express obligation or expectation, not past history.<br><br><strong>Why HAVE is wrong:</strong> <em>Have to be</em> expresses necessity — also wrong here.<br><br><strong>Cambridge tip:</strong> <em>Used to + infinitive</em> is a key B1 structure for past states/habits. Do NOT confuse with <em>be used to + -ing</em> (= be accustomed to). The clue here is the historical context (<em>hunting ground</em>)."
+        },
+        {
+          "id": "r5t1q4", "type": "cloze", "gap_number": 4,
+          "question": "...listen to individuals ___ speeches on various subjects.",
+          "options": [
+            { "label": "A", "text": "doing" }, { "label": "B", "text": "giving" },
+            { "label": "C", "text": "taking" }, { "label": "D", "text": "talking" }
+          ],
+          "correct": "B",
+          "explanation": "<strong>Why GIVING is correct:</strong> The fixed collocation is <em>give a speech</em>. You always <em>give</em> speeches — this is an established verb-noun collocation in English.<br><br><strong>Why the others are wrong:</strong> <em>Doing a speech</em> is non-standard. <em>Taking a speech</em> makes no sense. <em>Talking speeches</em> is grammatically incorrect.<br><br><strong>Cambridge tip:</strong> Verb-noun collocations are the heart of Part 5. Learn: <em>give a speech/talk/presentation</em>, <em>make a decision/mistake/effort</em>, <em>do homework/exercise/a course</em>, <em>take an exam/a photo/a break</em>."
+        },
+        {
+          "id": "r5t1q5", "type": "cloze", "gap_number": 5,
+          "question": "Not ___ the parks are in the city centre.",
+          "options": [
+            { "label": "A", "text": "each" }, { "label": "B", "text": "whole" },
+            { "label": "C", "text": "every" }, { "label": "D", "text": "all" }
+          ],
+          "correct": "D",
+          "explanation": "<strong>Why ALL is correct:</strong> <em>Not all</em> = some, but not everything. <em>Not all the parks are in the city centre</em> = some parks are outside the centre.<br><br><strong>Why EACH/EVERY are wrong:</strong> <em>Not each</em> and <em>not every</em> are grammatically possible but unnatural in this sentence structure before a plural noun with a definite article (<em>the parks</em>).<br><br><strong>Why WHOLE is wrong:</strong> <em>Not whole the parks</em> is grammatically incorrect.<br><br><strong>Cambridge tip:</strong> <em>All / each / every / whole</em> are commonly confused at B1. Rule of thumb: <em>All + plural noun</em> for a group as a whole; <em>each/every + singular noun</em> for members individually."
+        },
+        {
+          "id": "r5t1q6", "type": "cloze", "gap_number": 6,
+          "question": "...give the city dwellers an excellent ___ to enjoy some peace.",
+          "options": [
+            { "label": "A", "text": "chance" }, { "label": "B", "text": "knowledge" },
+            { "label": "C", "text": "account" }, { "label": "D", "text": "source" }
+          ],
+          "correct": "A",
+          "explanation": "<strong>Why CHANCE is correct:</strong> <em>An excellent chance to do something</em> = a good opportunity. Parks give people the chance to relax. This is a natural collocation with a to-infinitive.<br><br><strong>Why KNOWLEDGE is wrong:</strong> You don’t gain knowledge from going to a park for peace and quiet.<br><br><strong>Why ACCOUNT is wrong:</strong> <em>Account</em> means a report or a bank account — neither is relevant here.<br><br><strong>Why SOURCE is wrong:</strong> <em>A source of peace</em> could work logically, but <em>an excellent source to enjoy</em> + infinitive is grammatically awkward. <em>Chance to</em> + infinitive is the correct pattern.<br><br><strong>Cambridge tip:</strong> After <em>give someone an excellent ___</em>, Cambridge expects a word that collocates with a <em>to</em>-infinitive. <em>Chance to</em> and <em>opportunity to</em> both work; <em>source to</em> does not."
+        }
+      ]
+    },
+    {
+      "id": "reading-part5-test2",
+      "title": "Reading Part 5 – Test 2",
+      "part": "Reading Part 5",
+      "description": "Multiple-choice cloze – choose the correct word for each gap",
+      "passage": "From our earliest days, many people have believed in supernatural powers. This belief is known as religion. In ancient times, it was a way to _1_ sense of the mysteries of the _2_ world; evil spirits were thought to be responsible _3_ bad weather and disease, for instance. Ancient peoples felt that they had a measure of control over their lives when they made offerings and prayed to friendly spirits, whom they believed could help them win battles or _4_ better crops. Even today, when people know the scientific explanations for such things as thunder or the eruption of volcanoes, _5_ look to religion to explain some of the other hard-to-understand things which we experience as humans – things like the purpose of life or the reasons for tragedies. Although most religions spring from the same basic human need to _6_ in supernatural powers, the ideas, practices, and traditions that religions involve can be very different.",
+      "questions": [
+        {
+          "id": "r5t2q1", "type": "cloze", "gap_number": 1,
+          "question": "...it was a way to ___ sense of the mysteries of the natural world.",
+          "options": [
+            { "label": "A", "text": "make" }, { "label": "B", "text": "do" },
+            { "label": "C", "text": "take" }, { "label": "D", "text": "give" }
+          ],
+          "correct": "A",
+          "explanation": "<strong>Why MAKE is correct:</strong> The fixed phrase is <em>make sense of something</em> = understand or find meaning in something. This is a very common idiom tested at B1 and above.<br><br><strong>Why the others are wrong:</strong> <em>Do sense of</em>, <em>take sense of</em>, and <em>give sense of</em> are not standard phrases in English.<br><br><strong>Cambridge tip:</strong> <em>Make sense</em> is one of many fixed phrases with <em>make</em>: <em>make a decision, make an effort, make progress, make sense of, make a mistake</em>. Learn these as units, not word by word."
+        },
+        {
+          "id": "r5t2q2", "type": "cloze", "gap_number": 2,
+          "question": "...the mysteries of the ___ world.",
+          "options": [
+            { "label": "A", "text": "customary" }, { "label": "B", "text": "essential" },
+            { "label": "C", "text": "typical" }, { "label": "D", "text": "natural" }
+          ],
+          "correct": "D",
+          "explanation": "<strong>Why NATURAL is correct:</strong> <em>The natural world</em> = the world of nature (weather, animals, plants, physical phenomena). This is a fixed collocation. The text is about trying to explain natural phenomena like bad weather.<br><br><strong>Why the others are wrong:</strong> <em>Customary world</em>, <em>essential world</em>, and <em>typical world</em> are not standard English expressions.<br><br><strong>Cambridge tip:</strong> <em>The natural world</em> is a fixed collocation. Part 5 tests these heavily — words that go together as a standard phrase."
+        },
+        {
+          "id": "r5t2q3", "type": "cloze", "gap_number": 3,
+          "question": "...evil spirits were thought to be responsible ___ bad weather and disease.",
+          "options": [
+            { "label": "A", "text": "of" }, { "label": "B", "text": "for" },
+            { "label": "C", "text": "by" }, { "label": "D", "text": "in" }
+          ],
+          "correct": "B",
+          "explanation": "<strong>Why FOR is correct:</strong> The fixed adjective-preposition collocation is <em>responsible for something</em>. Always use <em>for</em> after <em>responsible</em> when indicating cause or accountability.<br><br><strong>Why the others are wrong:</strong> <em>Responsible of</em>, <em>responsible by</em>, and <em>responsible in</em> are all incorrect collocations.<br><br><strong>Cambridge tip:</strong> Adjective + preposition collocations are a major Part 5 topic: <em>responsible for</em>, <em>interested in</em>, <em>good at</em>, <em>famous for</em>, <em>worried about</em>, <em>proud of</em>. Learn the preposition as part of the adjective."
+        },
+        {
+          "id": "r5t2q4", "type": "cloze", "gap_number": 4,
+          "question": "...spirits could help them win battles or ___ better crops.",
+          "options": [
+            { "label": "A", "text": "breed" }, { "label": "B", "text": "gain" },
+            { "label": "C", "text": "rise" }, { "label": "D", "text": "grow" }
+          ],
+          "correct": "D",
+          "explanation": "<strong>Why GROW is correct:</strong> <em>Grow crops</em> is the standard collocation — farmers grow crops. It refers to the process of cultivating plants.<br><br><strong>Why BREED is wrong:</strong> <em>Breed</em> is used for animals (breed cattle/horses), not for plants or crops.<br><br><strong>Why GAIN is wrong:</strong> You <em>gain</em> a result or benefit (gain profit), but you don’t <em>gain</em> crops.<br><br><strong>Why RISE is wrong:</strong> <em>Rise</em> is intransitive (prices rise, sun rises) — it cannot take a direct object like <em>crops</em>.<br><br><strong>Cambridge tip:</strong> Verb + noun collocations for agriculture: <em>grow crops/vegetables/plants</em>. Don’t confuse with <em>raise</em> (raise animals/children) or <em>breed</em> (animals)."
+        },
+        {
+          "id": "r5t2q5", "type": "cloze", "gap_number": 5,
+          "question": "Even today... ___ look to religion to explain...",
+          "options": [
+            { "label": "A", "text": "many" }, { "label": "B", "text": "lots" },
+            { "label": "C", "text": "plenty" }, { "label": "D", "text": "much" }
+          ],
+          "correct": "A",
+          "explanation": "<strong>Why MANY is correct:</strong> <em>Many</em> is used with countable plural nouns — <em>many people</em> (implied: many [people] look to religion). It is natural as a subject meaning <em>many people</em>.<br><br><strong>Why LOTS is wrong:</strong> <em>Lots</em> needs a preposition: <em>lots of people</em>. You cannot say <em>lots look to...</em> alone.<br><br><strong>Why PLENTY is wrong:</strong> Same issue — <em>plenty of people</em>, not <em>plenty look to...</em>.<br><br><strong>Why MUCH is wrong:</strong> <em>Much</em> is used with uncountable nouns, not with people.<br><br><strong>Cambridge tip:</strong> <em>Many / much / a lot of / plenty of / lots of</em> — B1 must-know distinctions. <em>Many</em> + countable plural; <em>much</em> + uncountable; <em>a lot of / lots of / plenty of</em> + both (but need <em>of</em>)."
+        },
+        {
+          "id": "r5t2q6", "type": "cloze", "gap_number": 6,
+          "question": "...the same basic human need to ___ in supernatural powers.",
+          "options": [
+            { "label": "A", "text": "consider" }, { "label": "B", "text": "admit" },
+            { "label": "C", "text": "accept" }, { "label": "D", "text": "believe" }
+          ],
+          "correct": "D",
+          "explanation": "<strong>Why BELIEVE is correct:</strong> The fixed phrase is <em>believe in something</em> = accept it as real or true. <em>Believe in supernatural powers</em> is the natural expression for religious faith. The text opened with <em>believed in supernatural powers</em> — this final gap echoes that phrase.<br><br><strong>Why CONSIDER is wrong:</strong> <em>Consider</em> does not take <em>in</em>: you <em>consider something</em> (no preposition) or <em>consider doing</em>.<br><br><strong>Why ADMIT is wrong:</strong> <em>Admit in</em> is not standard — you <em>admit to</em> something or simply <em>admit something</em>.<br><br><strong>Why ACCEPT is wrong:</strong> <em>Accept in</em> is not standard — you <em>accept something</em> without a preposition.<br><br><strong>Cambridge tip:</strong> The preposition <em>in</em> after a verb of belief is the key signal: <em>believe in</em>, <em>trust in</em>. BELIEVE is the only option here that naturally takes <em>in</em> and fits the religious context."
+        }
+      ]
+    }
+  ]
+};
+</script>
+
+<script>
+// Helper for returnToDashboard (called from onclick in HTML)
+function returnToDashboard() {
+  renderDashboard();
+  showView('dashboard');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+<script src="app.js"></script>
+</body>
+</html>
